@@ -158,10 +158,22 @@
                 </div>
             </div>
 
-            <!-- Lock Indicator Status Header -->
-            <div class="flex items-center space-x-2 bg-black/50 px-3 py-1.5 rounded-full border border-red-500/50 text-red-400 font-mono text-xs animate-pulse">
+            <!-- Administrator access and lock status -->
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    onclick="openAdministrator()"
+                    class="rounded-full border border-amber-300/50 bg-black/40 px-3 py-1.5 font-mono text-xs font-semibold text-amber-200 transition hover:bg-amber-300/20 focus:outline-none focus:ring-2 focus:ring-amber-300"
+                >
+                    <i class="fa-solid fa-user-shield mr-1" aria-hidden="true"></i>
+                    Administrator
+                </button>
+
+                <!-- Lock Indicator Status Header -->
+                <div class="flex items-center space-x-2 bg-black/50 px-3 py-1.5 rounded-full border border-red-500/50 text-red-400 font-mono text-xs animate-pulse">
                 <i class="fa-solid fa-lock text-red-500"></i>
                 <span class="hidden sm:inline tracking-wider">STATUS: SYSTEM LOCKED</span>
+                </div>
             </div>
         </div>
     </header>
@@ -276,6 +288,17 @@
                 </div>
             </section>
 
+            <!-- Pesan developer -->
+            <section class="glass-card max-w-xl mx-auto rounded-2xl p-5 sm:p-6 mb-6 border border-amber-300/40 text-left" aria-labelledby="developer-message-title">
+                <p class="text-amber-300 font-mono text-xs uppercase tracking-widest mb-2">
+                    <i class="fa-solid fa-comment-dots mr-1.5" aria-hidden="true"></i> Pesan Developer
+                </p>
+                <h2 id="developer-message-title" class="text-lg sm:text-xl font-bold text-white mb-2">Komitmen untuk Virtu Eterna</h2>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Saya akan mengusahakan agar website tersebut dirilis tepat waktu. Saya berjanji akan berusaha semaksimal mungkin untuk menyelesaikan website Virtu Eterna.
+                </p>
+            </section>
+
             <!-- Alternatif akses web -->
             <section class="glass-card max-w-xl mx-auto rounded-2xl p-5 sm:p-6 mb-6 border border-cyan-400/30" aria-labelledby="alternative-site-title">
                 <p class="text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2">
@@ -314,6 +337,43 @@
             </p>
         </div>
     </footer>
+
+    <!-- Administrator password dialog -->
+    <div id="administratorModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="administrator-title" aria-describedby="administrator-description" onclick="if (event.target === this) closeAdministrator()">
+        <div class="admin-modal-card relative w-full max-w-md overflow-hidden rounded-2xl border p-6 sm:p-8 shadow-2xl">
+            <button type="button" onclick="closeAdministrator()" aria-label="Tutup dialog" class="absolute right-4 top-4 rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-300">
+                <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+            </button>
+
+            <div class="mb-6 text-center">
+                <div class="admin-modal-icon mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border">
+                    <i class="fa-solid fa-user-shield text-2xl" aria-hidden="true"></i>
+                </div>
+                <p class="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-amber-300">Akses Terbatas</p>
+                <h2 id="administrator-title" class="text-2xl font-bold text-white">Administrator</h2>
+                <p id="administrator-description" class="mt-2 text-sm text-slate-300">Masukkan sandi untuk membuka file konfigurasi administrator website.</p>
+            </div>
+
+            <form onsubmit="submitAdministrator(event)">
+                <label for="administratorPassword" class="mb-2 block text-sm font-semibold text-slate-200">Sandi administrator</label>
+                <div class="admin-password-wrap flex items-center rounded-xl border transition focus-within:ring-2 focus-within:ring-amber-300/70">
+                    <i class="fa-solid fa-key ml-4 text-amber-300" aria-hidden="true"></i>
+                    <input id="administratorPassword" class="admin-password-input min-w-0 flex-1 bg-transparent px-3 py-3.5 text-sm text-white outline-none placeholder:text-slate-500" type="password" autocomplete="current-password" placeholder="Masukkan sandi" required aria-describedby="administrator-error">
+                    <button id="toggleAdministratorPassword" type="button" onclick="toggleAdministratorPassword()" aria-label="Tampilkan sandi" class="px-4 py-3 text-slate-400 transition hover:text-amber-200 focus:outline-none">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <p id="administrator-error" class="mt-2 hidden text-sm text-rose-300" role="alert">kamu bukan developer, harap jangan masuk lagi.</p>
+                <button type="submit" class="admin-submit-button mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 font-semibold transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-200 focus:ring-offset-2 focus:ring-offset-slate-900">
+                    <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+                    <span>Masuk sebagai Administrator</span>
+                </button>
+            </form>
+            <p class="mt-5 text-center font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                <i class="fa-solid fa-shield-halved mr-1 text-amber-300" aria-hidden="true"></i> Koneksi terlindungi · Akses resmi saja
+            </p>
+        </div>
+    </div>
 
     <!-- Modal Detail Otorisasi -->
     <div id="infoModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
@@ -434,6 +494,58 @@
                 terminal.removeChild(terminal.firstChild);
             }
         }, 3500);
+
+        // Administrator password dialog
+        function openAdministrator() {
+            const modal = document.getElementById('administratorModal');
+            const passwordInput = document.getElementById('administratorPassword');
+            const errorMessage = document.getElementById('administrator-error');
+            errorMessage.classList.add('hidden');
+            passwordInput.value = '';
+            passwordInput.type = 'password';
+            document.querySelector('#toggleAdministratorPassword i').className = 'fa-solid fa-eye';
+            document.getElementById('toggleAdministratorPassword').setAttribute('aria-label', 'Tampilkan sandi');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => modal.classList.remove('opacity-0'));
+            setTimeout(() => passwordInput.focus(), 50);
+        }
+
+        function closeAdministrator() {
+            const modal = document.getElementById('administratorModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function toggleAdministratorPassword() {
+            const passwordInput = document.getElementById('administratorPassword');
+            const toggleButton = document.getElementById('toggleAdministratorPassword');
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            toggleButton.setAttribute('aria-label', isHidden ? 'Sembunyikan sandi' : 'Tampilkan sandi');
+            toggleButton.querySelector('i').className = isHidden ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+        }
+
+        function submitAdministrator(event) {
+            event.preventDefault();
+            const passwordInput = document.getElementById('administratorPassword');
+            const errorMessage = document.getElementById('administrator-error');
+
+            if (passwordInput.value === 'lempergoreng16') {
+                window.location.href = 'https://github.com/virtueterna28/website';
+                return;
+            }
+
+            errorMessage.classList.remove('hidden');
+            passwordInput.setAttribute('aria-invalid', 'true');
+            passwordInput.value = '';
+            passwordInput.focus();
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !document.getElementById('administratorModal').classList.contains('hidden')) {
+                closeAdministrator();
+            }
+        });
 
         // Modal Toggle
         function toggleModal() {
