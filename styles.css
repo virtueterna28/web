@@ -6,6 +6,38 @@ body {
   padding: 0;
 }
 
+.admin-modal-card {
+  border-color: rgba(245, 201, 93, 0.5);
+  background: radial-gradient(ellipse at top, rgba(30, 64, 110, 0.96), rgba(7, 19, 41, 0.99) 68%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 35px rgba(245, 201, 93, 0.12);
+}
+
+.admin-modal-icon {
+  color: #f5c95d;
+  border-color: rgba(245, 201, 93, 0.45);
+  background: linear-gradient(145deg, rgba(245, 201, 93, 0.2), rgba(16, 43, 85, 0.65));
+  box-shadow: 0 0 28px rgba(245, 201, 93, 0.14), inset 0 1px rgba(255, 243, 204, 0.18);
+}
+
+.admin-password-wrap {
+  border-color: rgba(245, 201, 93, 0.35);
+  background: rgba(3, 10, 24, 0.7);
+}
+
+.admin-password-wrap:focus-within {
+  border-color: rgba(245, 201, 93, 0.85);
+}
+
+.admin-password-input[aria-invalid="true"] {
+  color: #fecdd3;
+}
+
+.admin-submit-button {
+  color: #071329;
+  background: linear-gradient(110deg, #f7d878, #d49a2b);
+  box-shadow: 0 8px 22px rgba(154, 111, 31, 0.28);
+}
+
 .royal-theme .developer-photo {
   background-image: url("https://github.com/virtueterna28/web/blob/main/mentahan%20aset%20web/Beranda/damas.jpeg?raw=true");
   background-size: cover;
