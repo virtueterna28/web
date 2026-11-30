@@ -39,7 +39,7 @@ body {
 }
 
 .royal-theme .developer-photo {
-  background-image: url("https://github.com/virtueterna28/web/blob/main/mentahan%20aset%20web/Beranda/damas.jpeg?raw=true");
+  background-image: url("https://res.cloudinary.com/oce0lebd/image/upload/v1796030059/damas-50kb.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -56,7 +56,7 @@ body.royal-theme {
 .royal-theme.scary-glow {
   background-image:
     linear-gradient(135deg, rgba(4, 13, 31, 0.94), rgba(13, 39, 77, 0.82) 48%, rgba(83, 57, 13, 0.62)),
-    url("https://github.com/virtueterna28/web/blob/main/mentahan%20aset%20web/Beranda/coban%20talun%20veterna.png?raw=true");
+    url("https://res.cloudinary.com/oce0lebd/image/upload/v1796029877/DSC09178-300kb.jpg");
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
