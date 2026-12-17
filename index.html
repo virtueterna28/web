@@ -179,8 +179,8 @@
     </header>
 
     <main class="flex-grow flex items-center justify-center px-4 py-10 relative z-10">
-        <div class="max-w-3xl w-full text-center">
-            
+        <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-start text-center">
+            <div class="space-y-6 lg:sticky lg:top-8 lg:self-start">
             <!-- Giant Glowing & Floating Cyber Lock Icon -->
             <div class="relative inline-block my-6">
                 <!-- Red Pulse Background Effect -->
@@ -212,7 +212,9 @@
             <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-8">
                 Akses menuju platform <span class="text-cyan-400 font-semibold">Virtu Eterna</span> saat ini ditangguhkan sementara. Layanan dilindungi oleh protokol keamanan developer karena fitur keamanan  masih dalam tahap pengembangandan akan dibuka setelah peresmian website.
             </p>
+            </div>
 
+            <div class="space-y-6">
             <!-- Developer Info Card -->
             <div class="glass-card rounded-2xl p-6 sm:p-8 max-w-xl mx-auto mb-8 border-l-4 border-l-red-500 shadow-2xl relative overflow-hidden group hover:border-red-500 transition-all duration-300">
                 <!-- Subtle Background Grid -->
@@ -312,18 +314,6 @@
                     <span>Buka V-Cloud</span>
                 </a>
             </section>
-
-            <!-- SYSTEM LOG MONITOR / LIVE FEED -->
-            <div class="max-w-xl mx-auto text-left bg-black/70 rounded-xl p-3 border border-slate-800 font-mono text-[11px] text-slate-400">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2 text-slate-500">
-                    <span><i class="fa-solid fa-terminal text-red-500 mr-1"></i> SECURITY TERMINAL LOG</span>
-                    <span id="live-clock">00:00:00 UTC</span>
-                </div>
-                <div id="terminal-text" class="space-y-1 text-slate-300 h-16 overflow-hidden">
-                    <p class="text-red-400">[LOCK_EVENT] Site lock engaged by administrator.</p>
-                    <p class="text-amber-400">[AUTH] Pending developer credentials...</p>
-                    <p class="text-cyan-400">[CONTACT] Authorized developer: Abhipraya Damas Okta Ardana</p>
-                </div>
             </div>
 
         </div>
@@ -465,35 +455,6 @@
         if (releaseDate.getTime() > Date.now()) {
             countdownInterval = setInterval(updateCountdown, 1000);
         }
-
-        // Live UTC Clock for creepy terminal effect
-        function updateClock() {
-            const now = new Date();
-            const timeStr = now.toUTCString().split(' ')[4] + ' UTC';
-            document.getElementById('live-clock').textContent = timeStr;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // Dynamic terminal text output simulation
-        const terminal = document.getElementById('terminal-text');
-        const logs = [
-            '<p class="text-red-400">[SECURITY] Integrity check failed - Key missing.</p>',
-            '<p class="text-slate-400">[SYSTEM] Server status: READ-ONLY MODE.</p>',
-            '<p class="text-cyan-400">[CONTACT] Developer: Abhipraya Damas Okta Ardana</p>',
-            '<p class="text-amber-400">[LOCK] Site locked pending developer release.</p>'
-        ];
-        let logIndex = 0;
-
-        setInterval(() => {
-            logIndex = (logIndex + 1) % logs.length;
-            const newLog = document.createElement('div');
-            newLog.innerHTML = logs[logIndex];
-            terminal.appendChild(newLog.firstChild);
-            if (terminal.children.length > 3) {
-                terminal.removeChild(terminal.firstChild);
-            }
-        }, 3500);
 
         // Administrator password dialog
         function openAdministrator() {
